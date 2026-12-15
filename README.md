@@ -4,7 +4,7 @@
 
 **Police tape per job that bends when you walk into it and snaps back like a rubber band.**
 
-![version](https://img.shields.io/badge/version-2.0.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.1.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -16,7 +16,7 @@ Police tape per job: stretch a tape between poles, signs, walls or anything else
 ## Features
 
 - **Placing** (`/tape`): aim with the camera, **E** sets the first point, **E** again places the tape. **G** removes the nearest tape, **X** drops the first point or leaves the mode. After the first point a faded copy of the real tape follows the aim (red where it cannot be placed). A key hints panel (right, left, top or bottom, a setting) shows the keys and the current length. Using the tape item starts placing too.
-- **Tapes per job** (Tapes page): job, label, tape colour, label colour, logo on / off, minimum grade, on / off, with live preview. Only jobs with an enabled tape can place and remove tape. Optional required item (picker from the inventory).
+- **Tapes per job** (Tapes page): job, label, tape colour, label colour, logo on / off, minimum grade, own required item, on / off, with live preview. Only jobs with an enabled tape can place and remove tape. Optional required item (picker from the inventory).
 - **Rules**: reach, minimum / maximum length, remove distance, cooldown, whether jobs may remove each other's tape. Every check runs on the server.
 - **Physics** (Physics page): walking into a tape bends it at the body and it moves with the player. Pushed far and held still it trembles, then snaps back like a rubber band, swings past its place and settles; the player is thrown back. Max stretch, bounce, hold and tremble time, throw on / off and force are settings. Every client simulates the players near it.
 - **Limits**: per player and server-wide, lifetime (0 = never), kept after a restart or not.
@@ -28,7 +28,7 @@ Police tape per job: stretch a tape between poles, signs, walls or anything else
 ## Requirements
 
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge >= 0.16.2 (framework, inventory, notify, permissions, theme)
+- bxnde-bridge >= 0.17.0 (framework, inventory, notify, permissions, theme)
 
 ## Installation
 
@@ -39,9 +39,12 @@ Police tape per job: stretch a tape between poles, signs, walls or anything else
    ensure bxnde-bridge
    ensure bxnde-tape
    ```
-3. Optional item: add `police_tape` to your inventory (image: `install/police_tape.png`) and pick it on the Placing page. Using the item starts placing mode.
+3. Optional items: one tape item per job (images in `install/`), picked per tape on the Tapes page, or one shared item on the Placing page. Using the item starts placing mode.
    ```lua
-   ['police_tape'] = { label = 'Police tape', weight = 300, stack = true, close = true, description = 'A roll of barrier tape' },
+   ['police_tape']  = { label = 'Police tape',         weight = 300, stack = true, close = true, description = 'A roll of police barrier tape' },
+   ['sheriff_tape'] = { label = 'Sheriff tape',        weight = 300, stack = true, close = true, description = 'A roll of sheriff barrier tape' },
+   ['sahp_tape']    = { label = 'Highway Patrol tape', weight = 300, stack = true, close = true, description = 'A roll of highway patrol barrier tape' },
+   ['gov_tape']     = { label = 'Government tape',     weight = 300, stack = true, close = true, description = 'A roll of government barrier tape' },
    ```
 4. In game: `/tapeconfig`.
 
