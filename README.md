@@ -4,7 +4,7 @@
 
 **Police tape per job that bends when you walk into it and snaps back like a rubber band.**
 
-![version](https://img.shields.io/badge/version-2.1.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.1.3-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -26,31 +26,141 @@ Police tape per job: stretch a tape between poles, signs, walls or anything else
 - 15 languages.
 
 ## Requirements
-
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge >= 0.17.0 (framework, inventory, notify, permissions, theme)
+- bxnde-bridge 0.19.0 or newer
+- A framework: QBCore, Qbox, ESX or qs-core
+- Optional: bxnde-interface (the bxnde look for notifications, menus, key hints...)
 
 ## Installation
 
-1. Put the `bxnde-tape` folder in your resources.
-2. `server.cfg`:
-   ```
+1. **Download** `bxnde-tape` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
+2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-tape`. Keep the folder name `bxnde-tape`: exports and events use it.
+3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+4. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
+   ```cfg
    ensure oxmysql
+   ensure qb-core              # your framework: qb-core / qbx_core / es_extended / qs-core
+   ensure ox_inventory         # your inventory (any supported one)
    ensure bxnde-bridge
+   ensure bxnde-interface      # optional: the bxnde UI
    ensure bxnde-tape
    ```
-3. Optional items: one tape item per job (images in `install/`), picked per tape on the Tapes page, or one shared item on the Placing page. Using the item starts placing mode.
-   ```lua
-   ['police_tape']  = { label = 'Police tape',         weight = 300, stack = true, close = true, description = 'A roll of police barrier tape' },
-   ['sheriff_tape'] = { label = 'Sheriff tape',        weight = 300, stack = true, close = true, description = 'A roll of sheriff barrier tape' },
-   ['sahp_tape']    = { label = 'Highway Patrol tape', weight = 300, stack = true, close = true, description = 'A roll of highway patrol barrier tape' },
-   ['gov_tape']     = { label = 'Government tape',     weight = 300, stack = true, close = true, description = 'A roll of government barrier tape' },
+5. **Permissions**: the settings panel opens for players with the `command` ACE (usually admins); the `bxnde-tape.admin` ACE always has full access:
+   ```cfg
+   add_ace group.admin command allow
+   add_principal identifier.fivem:1234567 group.admin   # you
    ```
-4. In game: `/tapeconfig`.
+   Who can do what is then set in game. Locked out? Server console: `bxnde-tape:resetperms`.
+6. **Items**: register the items in your inventory, see [Items](#items) below.
+7. **Start the server.** No SQL import: the `bxnde_tape_*` tables are created automatically. The console shows `[bxnde-tape] started (v2.1.3)`.
+8. **Set it up in game**:
+   - `/tapeconfig`: one tape per job (label, colours, logo, item), placing rules.
+   - Players: `/tape` or use the tape item.
 
-Updating from the version released as `matiasz-szalag`: the old `matiasz_szalag_*` tables are renamed on the first start, tapes and settings are kept. Events and exports now use the `bxnde-tape` name.
+**Updating**: download the new version, replace the `bxnde-tape` folder and restart it. Settings and data stay in the database (older data is converted on the first start). The server console tells you when an update is out.
 
-No SQL import is needed, the `bxnde_tape_*` tables are created automatically.
+## Items
+
+Optional: one tape item per job, picked per tape on the **Tapes** page, or one shared item on the **Placing** page. Using the item starts placing mode.
+
+| Item | Label | Weight | Usable | Note |
+|---|---|---|---|---|
+| `police_tape` | Police tape | 300 | yes | Police barrier tape |
+| `sheriff_tape` | Sheriff tape | 300 | yes | Sheriff barrier tape |
+| `sahp_tape` | Highway Patrol tape | 300 | yes | Highway patrol barrier tape |
+| `gov_tape` | Government tape | 300 | yes | Government barrier tape |
+
+Item images (PNG, 256×256) are in the `install/` folder of `bxnde-tape`. Copy them into the image folder of your inventory (paths below).
+
+The script talks to the inventory only through bxnde-bridge, so any inventory the bridge supports works. Pick yours:
+
+<details>
+<summary><b>qs-inventory</b></summary>
+
+Either add them in game with the **Item Creator** of qs-inventory (name, label, weight, image, description as in the table), or in `qs-inventory/shared/items.lua`:
+
+```lua
+['police_tape'] = { name = 'police_tape', label = 'Police tape', weight = 300, type = 'item', image = 'police_tape.png', unique = false, useable = true, shouldClose = true, description = 'Police barrier tape' },
+['sheriff_tape'] = { name = 'sheriff_tape', label = 'Sheriff tape', weight = 300, type = 'item', image = 'sheriff_tape.png', unique = false, useable = true, shouldClose = true, description = 'Sheriff barrier tape' },
+['sahp_tape'] = { name = 'sahp_tape', label = 'Highway Patrol tape', weight = 300, type = 'item', image = 'sahp_tape.png', unique = false, useable = true, shouldClose = true, description = 'Highway patrol barrier tape' },
+['gov_tape'] = { name = 'gov_tape', label = 'Government tape', weight = 300, type = 'item', image = 'gov_tape.png', unique = false, useable = true, shouldClose = true, description = 'Government barrier tape' },
+```
+
+Images: `qs-inventory/html/images/` (2.x) or `qs-inventory/web/dist/images/` (3.x). Restart qs-inventory after adding items.
+
+</details>
+
+<details>
+<summary><b>ox_inventory</b> (also Qbox / qbx_core)</summary>
+
+`ox_inventory/data/items.lua`:
+
+```lua
+['police_tape'] = { label = 'Police tape', weight = 300, stack = true, close = true, description = 'Police barrier tape' },
+['sheriff_tape'] = { label = 'Sheriff tape', weight = 300, stack = true, close = true, description = 'Sheriff barrier tape' },
+['sahp_tape'] = { label = 'Highway Patrol tape', weight = 300, stack = true, close = true, description = 'Highway patrol barrier tape' },
+['gov_tape'] = { label = 'Government tape', weight = 300, stack = true, close = true, description = 'Government barrier tape' },
+```
+
+Images: `ox_inventory/web/images/`. Usable items are registered by the script, no `server.export` needed.
+
+</details>
+
+<details>
+<summary><b>qb-inventory / QBCore</b></summary>
+
+`qb-core/shared/items.lua`:
+
+```lua
+police_tape = { name = 'police_tape', label = 'Police tape', weight = 300, type = 'item', image = 'police_tape.png', unique = false, useable = true, shouldClose = true, description = 'Police barrier tape' },
+sheriff_tape = { name = 'sheriff_tape', label = 'Sheriff tape', weight = 300, type = 'item', image = 'sheriff_tape.png', unique = false, useable = true, shouldClose = true, description = 'Sheriff barrier tape' },
+sahp_tape = { name = 'sahp_tape', label = 'Highway Patrol tape', weight = 300, type = 'item', image = 'sahp_tape.png', unique = false, useable = true, shouldClose = true, description = 'Highway patrol barrier tape' },
+gov_tape = { name = 'gov_tape', label = 'Government tape', weight = 300, type = 'item', image = 'gov_tape.png', unique = false, useable = true, shouldClose = true, description = 'Government barrier tape' },
+```
+
+Images: `qb-inventory/html/images/`.
+
+</details>
+
+<details>
+<summary><b>ESX</b> (es_extended default inventory)</summary>
+
+Run once in your database:
+
+```sql
+INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
+  ('police_tape', 'Police tape', 1, 0, 1),
+  ('sheriff_tape', 'Sheriff tape', 1, 0, 1),
+  ('sahp_tape', 'Highway Patrol tape', 1, 0, 1),
+  ('gov_tape', 'Government tape', 1, 0, 1);
+```
+
+Images: the image folder of your inventory UI.
+
+</details>
+
+<details>
+<summary><b>codem-inventory</b></summary>
+
+`codem-inventory/config/itemlist.lua` (same fields as QBCore):
+
+```lua
+['police_tape'] = { name = 'police_tape', label = 'Police tape', weight = 300, type = 'item', image = 'police_tape.png', unique = false, useable = true, shouldClose = true, description = 'Police barrier tape' },
+['sheriff_tape'] = { name = 'sheriff_tape', label = 'Sheriff tape', weight = 300, type = 'item', image = 'sheriff_tape.png', unique = false, useable = true, shouldClose = true, description = 'Sheriff barrier tape' },
+['sahp_tape'] = { name = 'sahp_tape', label = 'Highway Patrol tape', weight = 300, type = 'item', image = 'sahp_tape.png', unique = false, useable = true, shouldClose = true, description = 'Highway patrol barrier tape' },
+['gov_tape'] = { name = 'gov_tape', label = 'Government tape', weight = 300, type = 'item', image = 'gov_tape.png', unique = false, useable = true, shouldClose = true, description = 'Government barrier tape' },
+```
+
+Images: the item image folder of codem-inventory.
+
+</details>
+
+<details>
+<summary><b>tgiann-inventory, core_inventory, origen_inventory, ak47_inventory</b></summary>
+
+These use the item list of your framework (or their own list in the same format). Add the items in the **QBCore** format above on QBCore / Qbox, in the **ox_inventory** format where the inventory reads ox items, or with the **ESX** SQL on ESX, then copy the images into the image folder of the inventory.
+
+</details>
 
 ## Commands
 
@@ -129,6 +239,10 @@ AddEventHandler('bxnde-tape:client:placingStarted', function() end)
 AddEventHandler('bxnde-tape:client:placingStopped', function() end)
 AddEventHandler('bxnde-tape:client:snapped', function() end)          -- a tape snapped back and threw the local player
 ```
+
+## Update check
+
+A few seconds after start the resource asks the bxnde store for its newest version and prints the answer in the server console (up to date, or the versions and changes you are missing with the download link). Only the resource name and the running version are sent. Turn it off for every bxnde resource with `set bxnde_versioncheck 0`.
 
 ---
 
