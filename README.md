@@ -4,7 +4,7 @@
 
 **Police tape per job that bends when you walk into it and snaps back like a rubber band.**
 
-![version](https://img.shields.io/badge/version-2.2.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.2.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -27,7 +27,7 @@ Police tape per job: stretch a tape between poles, signs, walls or anything else
 
 ## Requirements
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge 0.19.0 or newer
+- bxnde-bridge 0.21.0 or newer
 - A framework: QBCore, Qbox, ESX or qs-core
 - Optional: bxnde-interface (the bxnde look for notifications, menus, key hints...)
 
@@ -35,7 +35,7 @@ Police tape per job: stretch a tape between poles, signs, walls or anything else
 
 1. **Download** `bxnde-tape` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
 2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-tape`. Keep the folder name `bxnde-tape`: exports and events use it.
-3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+3. **Install bxnde-bridge** 0.21.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
 4. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
    ```cfg
    ensure oxmysql
