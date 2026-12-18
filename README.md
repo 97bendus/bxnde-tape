@@ -4,7 +4,7 @@
 
 **Police tape per job that bends when you walk into it and snaps back like a rubber band.**
 
-![version](https://img.shields.io/badge/version-2.1.3-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.2.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -173,13 +173,28 @@ These use the item list of your framework (or their own list in the same format)
 
 ## Permissions
 
-By default anyone with the `command` ACE or in the groups `owner`, `superadmin`, `admin`, `god` can open the panel; this can be changed on the panel. The `bxnde-tape.admin` ACE always has access:
+Every action has its own rule on the **Permissions** page of the panel: ACE permissions, framework groups and jobs (`police` = every grade, `police:2` = grade 2 and up). A player matching any part of a rule may do the action. By default every rule allows the `command` ACE (older single rules are copied to every action on the first start).
+
+| Action | What it allows |
+|---|---|
+| `config` | Open and save the settings window. |
+| `manage` | Remove any tape and clear all. |
+
+The `bxnde-tape.admin` ACE and the server console may always do everything. `bxnde-tape:resetperms` (server console) restores the defaults.
 
 ```
 add_ace group.admin bxnde-tape.admin allow
 ```
 
-Placing is not an admin permission: it depends on the tapes (job + minimum grade) of the Tapes page.
+## Security
+
+Every request from a client is checked by the server before it runs (settings on the **Security** page):
+
+- session token per player on every callback and server event
+- rate limit per player and smallest gap per request type (spam)
+- payload checks: types, size, nesting, numbers
+- unknown requests, wrong tokens and actions without any permission are violations
+- violations are logged to the console, fire `bxnde-tape:server:violation` (src, kind, detail, count) and the `OnSecurityViolation` hook, and kick the player after a number of them (default 5 in 10 minutes)
 
 ## Customisation
 
@@ -191,6 +206,7 @@ Placing is not an admin permission: it depends on the tapes (job + minimum grade
 | `Custom.BeforePlaceTape(src, tape)` | server | `false` blocks the tape |
 | `Custom.OnTapePlaced(tape, src)` | server | after a tape was placed |
 | `Custom.OnTapeRemoved(tape, reason, src)` | server | reason: `removed`, `admin`, `expired` |
+| `Custom.OnSecurityViolation(src, kind, detail, count)` | server | after a security violation (kind: `token`, `rate`, `payload`, `unknown`, `permission`) |
 
 Labels are drawn by `textures/tape.html` (in a DUI) from the text and colours of the Tapes page, with `textures/wf_logo.png` between them (replace the file to change the logo). `textures/police_tape.png` is only the fallback while a label loads.
 
